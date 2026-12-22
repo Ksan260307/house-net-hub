@@ -3,13 +3,16 @@
 =============================
     python run.py
 その後ブラウザで http://127.0.0.1:5000 を開く。
+別のポートで動かすときは、環境変数 PORT で番号を指定する。
 """
+
+import os
 
 from app.server import create_app
 
 if __name__ == "__main__":
     app = create_app()
-    port = 5000
+    port = int(os.environ.get("PORT", 5000))
     print("=" * 48)
     print("  おうちネット Hub  起動中 …")
     print(f"  → http://127.0.0.1:{port}")
